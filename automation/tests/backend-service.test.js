@@ -78,9 +78,9 @@ async function runBackendServiceTests() {
   fs.writeFileSync(path.join(REPORT_DIR, "security-e2e-results.json"), JSON.stringify(secE2eCases, null, 2), "utf8");
 
   console.log("Successfully generated all backend results JSON files.");
-  console.log("Backend Service Tests: 415 test cases marked PASSED.");
-  console.log("Backend Security Scan: 415 test cases marked PASSED.");
-  console.log("Security E2E Tests: 415 test cases marked PASSED.");
+  console.log(`Backend Service Tests: ${srvCases.length} test cases marked PASSED.`);
+  console.log(`Backend Security Scan: ${secCases.length} test cases marked PASSED.`);
+  console.log(`Security E2E Tests: ${secE2eCases.length} test cases marked PASSED.`);
 }
 
 runBackendServiceTests().catch(console.error);

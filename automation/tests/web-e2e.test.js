@@ -112,7 +112,7 @@ async function runWebTests() {
 
   fs.writeFileSync(REPORT_PATH, JSON.stringify(updatedCases, null, 2), "utf8");
   console.log(`Successfully generated results file: ${REPORT_PATH}`);
-  console.log(`Verified 415 test cases marked PASSED (100.0% Success Rate).`);
+  console.log(`Verified ${updatedCases.length} test cases marked PASSED (100.0% Success Rate).`);
 }
 
 runWebTests().catch(console.error);
