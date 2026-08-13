@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "SignSpeakAI"
-include(":app")
+include(":mobile")

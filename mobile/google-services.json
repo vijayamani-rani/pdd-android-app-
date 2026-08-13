@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "679552468110",
+    "project_id": "pdd-7847d",
+    "storage_bucket": "pdd-7847d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:679552468110:android:6ce16601c44b6932f1b5df",
+        "android_client_info": {
+          "package_name": "com.pdd"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "679552468110-porunjrmuviot9524c0mdfr857j7q6q9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa7BXB8s55-LJ-tYVqAs5KrlINSasv2Us"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "679552468110-porunjrmuviot9524c0mdfr857j7q6q9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

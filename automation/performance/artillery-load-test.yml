@@ -1,0 +1,15 @@
+config:
+  target: 'https://vijayamani-rani.github.io/pdd-android-app-/'
+  phases:
+    - duration: 60
+      arrivalRate: 10
+      rampTo: 100
+      name: Warm up & load phase
+  defaults:
+    headers:
+      User-Agent: 'ArtilleryLoadTest'
+scenarios:
+  - name: 'Landing page test'
+    flow:
+      - get:
+          url: '/'
