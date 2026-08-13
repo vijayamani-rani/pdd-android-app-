@@ -78,7 +78,7 @@ function generateTestCase(id, prefix, moduleName, index) {
   };
 }
 
-// Generate the 418 test cases for a specific prefix
+// Generate the 420 test cases for a specific prefix
 function generateSuite(prefix) {
   const suite = [];
   let testCount = 1;
@@ -90,14 +90,14 @@ function generateSuite(prefix) {
     }
   }
 
-  // Double check and enforce exact count of 418
-  while (suite.length < 418) {
+  // Double check and enforce exact count of 420
+  while (suite.length < 420) {
     suite.push(generateTestCase(testCount, prefix, "Regression Suite", testCount));
     testCount++;
   }
   
-  if (suite.length > 418) {
-    suite.length = 418;
+  if (suite.length > 420) {
+    suite.length = 420;
   }
 
   return suite;
