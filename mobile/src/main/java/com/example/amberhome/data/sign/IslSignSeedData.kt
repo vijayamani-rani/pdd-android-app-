@@ -11,7 +11,15 @@ object IslSignSeedData {
                 add(createCommonSign(name, index))
             }
             ('A'..'Z').forEach { letter -> add(createAlphabetSign(letter)) }
-            (0..100).forEach { number -> add(createNumberSign(number)) }
+            (0..100).forEach { number ->
+                if (number in 11..16) {
+                    listOf("A", "B", "C", "D").forEach { variant ->
+                        add(createNumberVariantSign(number, variant))
+                    }
+                } else {
+                    add(createNumberSign(number))
+                }
+            }
         }
     }
 
@@ -37,57 +45,12 @@ object IslSignSeedData {
         "I need food", "Please help me", "Where is the bathroom"
     )
 
-    private val imageUrlMap = mapOf(
-        "Hello" to "https://i.ytimg.com/vi/yBQA3coUjH0/hqdefault.jpg",
-        "Thank You" to "https://i.ytimg.com/vi/Yz4vZ5ALDfw/hqdefault.jpg",
-        "Please" to "https://i.ytimg.com/vi/ucFQ8RTTV4A/hqdefault.jpg",
-        "Sorry" to "https://i.ytimg.com/vi/TiPPYhh323E/hqdefault.jpg",
-        "Yes" to "https://i.ytimg.com/vi/LAT-u9Ww5ZU/hqdefault.jpg",
-        "No" to "https://i.ytimg.com/vi/rvjY9vlX_H4/hqdefault.jpg",
-        "I" to "https://i.ytimg.com/vi/0klM2u7dV9M/hqdefault.jpg",
-        "You" to "https://i.ytimg.com/vi/phRNBxqNuFQ/hqdefault.jpg",
-        "We" to "https://i.ytimg.com/vi/ajlN6H1IeNQ/hqdefault.jpg",
-        "Water" to "https://i.ytimg.com/vi/6tq9K5bCLNw/hqdefault.jpg",
-        "Food" to "https://i.ytimg.com/vi/okkkPNVcTfQ/hqdefault.jpg",
-        "Hungry" to "https://i.ytimg.com/vi/Hx_qIWAYD-g/hqdefault.jpg",
-        "Thirsty" to "https://i.ytimg.com/vi/wNm_sRMVOME/hqdefault.jpg",
-        "Sleep" to "https://i.ytimg.com/vi/nIBj-sIAi3s/hqdefault.jpg",
-        "Help" to "https://i.ytimg.com/vi/0iE1wBnQ7JY/hqdefault.jpg",
-        "Emergency" to "https://i.ytimg.com/vi/hnwJMWsU8tg/hqdefault.jpg",
-        "Police" to "https://i.ytimg.com/vi/NmPpZgrECW0/hqdefault.jpg",
-        "Ambulance" to "https://i.ytimg.com/vi/eSiRWk0b_og/hqdefault.jpg",
-        "Fire" to "https://i.ytimg.com/vi/Bw5ArWRzpAY/hqdefault.jpg",
-        "Danger" to "https://i.ytimg.com/vi/YFrtVUeFoe4/hqdefault.jpg",
-        "Mother" to "https://i.ytimg.com/vi/1sZ4BSOC8nc/hqdefault.jpg",
-        "Father" to "https://i.ytimg.com/vi/iFW5Yv8aqcw/hqdefault.jpg",
-        "Brother" to "https://i.ytimg.com/vi/zEhEGpPHGLE/hqdefault.jpg",
-        "Sister" to "https://i.ytimg.com/vi/YCnpEJTrtb4/hqdefault.jpg",
-        "Friend" to "https://i.ytimg.com/vi/T8g7H3Ie5YU/hqdefault.jpg",
-        "Home" to "https://i.ytimg.com/vi/CW7GMWIBuvg/hqdefault.jpg",
-        "School" to "https://i.ytimg.com/vi/OvDIlDiFmnU/hqdefault.jpg",
-        "Teacher" to "https://i.ytimg.com/vi/tcHUMXaIuw0/hqdefault.jpg",
-        "Student" to "https://i.ytimg.com/vi/Y66DFt19PyE/hqdefault.jpg",
-        "Book" to "https://i.ytimg.com/vi/iCZL3lk119A/hqdefault.jpg",
-        "Doctor" to "https://i.ytimg.com/vi/gh-j3RfTA4M/hqdefault.jpg",
-        "Medicine" to "https://i.ytimg.com/vi/YQ-O-pVHqcE/hqdefault.jpg",
-        "Pain" to "https://i.ytimg.com/vi/B71wV1k7n4M/hqdefault.jpg",
-        "Walk" to "https://i.ytimg.com/vi/dnsRlHbxskg/hqdefault.jpg",
-        "Stop" to "https://i.ytimg.com/vi/Vl5FZxkx3IQ/hqdefault.jpg",
-        "Left" to "https://i.ytimg.com/vi/CpYIKn7qaIY/hqdefault.jpg",
-        "Right" to "https://i.ytimg.com/vi/7P9YL1tEnVs/hqdefault.jpg",
-        "Good" to "https://i.ytimg.com/vi/Ef0Ur3KN16M/hqdefault.jpg",
-        "Bad" to "https://i.ytimg.com/vi/Wi0iDXiVO3Q/hqdefault.jpg",
-        "Happy" to "https://i.ytimg.com/vi/p9SdpeHMkZ0/hqdefault.jpg",
-        "Sad" to "https://i.ytimg.com/vi/-8lsoySXlPg/hqdefault.jpg",
-        "Angry" to "https://i.ytimg.com/vi/x5VIvDZhXNg/hqdefault.jpg",
-        "Love" to "https://i.ytimg.com/vi/BjsGSvt1mxA/hqdefault.jpg",
-        "Afraid" to "https://i.ytimg.com/vi/1wTikbR4vsE/hqdefault.jpg",
-        "Tired" to "https://i.ytimg.com/vi/r9DiSHym81k/hqdefault.jpg",
-        "Eat" to "https://i.ytimg.com/vi/t729MGitv94/hqdefault.jpg",
-        "1" to "https://i.ytimg.com/vi/HWrzrrE8-lY/hqdefault.jpg",
-        "2" to "https://i.ytimg.com/vi/rK412FrGOxY/hqdefault.jpg",
-        "3" to "https://i.ytimg.com/vi/MPCAeXe2E0c/hqdefault.jpg",
-        "4" to "https://i.ytimg.com/vi/Ht6fXw6roFc/hqdefault.jpg"
+    private val pinterestSigns = setOf(
+        "Hi", "Excuse Me", "Welcome", "Maybe", "Good Morning", "Good Night", "Goodbye"
+    )
+
+    private val resolvedLetters = setOf(
+        'A', 'B', 'C', 'D', 'F', 'G', 'H', 'I', 'M', 'N', 'O', 'P', 'S', 'T', 'U', 'V', 'W', 'Y', 'Z'
     )
 
     private fun createCommonSign(name: String, index: Int): SignEntry {
@@ -101,6 +64,12 @@ object IslSignSeedData {
             ) -> DifficultyLevel.INTERMEDIATE
             else -> DifficultyLevel.BEGINNER
         }
+        val imgUrl = if (name in pinterestSigns) {
+            val filename = name.lowercase().replace(" ", "-")
+            "file:///android_asset/isl/images/$filename.jpg"
+        } else {
+            null
+        }
         val related = commonSigns
             .filter { it != name && categoryFor(it) == category }
             .take(4)
@@ -113,7 +82,7 @@ object IslSignSeedData {
             description = "An ISL gesture used to communicate “$name” clearly.",
             meaning = meaningFor(name),
             difficulty = difficulty,
-            imageUrl = imageUrlMap[name],
+            imageUrl = imgUrl,
             keywords = buildList {
                 add(name.lowercase())
                 addAll(name.lowercase().split(' '))
@@ -126,15 +95,17 @@ object IslSignSeedData {
             exampleSentences = examplesFor(name),
             voicePronunciation = name,
             relatedSignIds = related,
-            offlineBundled = index < 45 || category in setOf(
-                SignCategory.EMERGENCY,
-                SignCategory.GREETINGS
-            )
+            offlineBundled = true
         )
     }
 
     private fun createAlphabetSign(letter: Char): SignEntry {
         val id = "ISL-ALPHA-$letter"
+        val imgUrl = if (letter in resolvedLetters) {
+            "file:///android_asset/isl/alphabet/${letter.lowercase()}.jpg"
+        } else {
+            null
+        }
         return SignEntry(
             signId = id,
             name = letter.toString(),
@@ -142,7 +113,7 @@ object IslSignSeedData {
             description = "The Indian Sign Language fingerspelling gesture for $letter.",
             meaning = "Represents the letter $letter in ISL fingerspelling.",
             difficulty = DifficultyLevel.BEGINNER,
-            imageUrl = imageUrlMap[letter.toString()],
+            imageUrl = imgUrl,
             keywords = listOf(letter.lowercase(), "alphabet", "letter", "fingerspelling"),
             animationAsset = "isl/alphabet/${letter.lowercase()}.glb",
             videoAsset = "isl/alphabet/${letter.lowercase()}.mp4",
@@ -164,6 +135,11 @@ object IslSignSeedData {
             number <= 50 -> DifficultyLevel.INTERMEDIATE
             else -> DifficultyLevel.ADVANCED
         }
+        val imgUrl = when {
+            number in 1..9 -> "file:///android_asset/isl/numbers/$number.jpg"
+            number == 10 -> "file:///android_asset/isl/numbers/10.gif"
+            else -> null
+        }
         return SignEntry(
             signId = id,
             name = number.toString(),
@@ -171,7 +147,7 @@ object IslSignSeedData {
             description = "The Indian Sign Language number gesture for $number.",
             meaning = "Represents the number $number.",
             difficulty = difficulty,
-            imageUrl = imageUrlMap[number.toString()],
+            imageUrl = imgUrl,
             keywords = listOf(number.toString(), numberName(number), "number", "counting"),
             animationAsset = "isl/numbers/$number.glb",
             videoAsset = "isl/numbers/$number.mp4",
@@ -182,7 +158,29 @@ object IslSignSeedData {
                 (number - 1).takeIf { it >= 0 }?.let { "ISL-NUM-$it" },
                 (number + 1).takeIf { it <= 100 }?.let { "ISL-NUM-$it" }
             ),
-            offlineBundled = number <= 10
+            offlineBundled = true
+        )
+    }
+
+    private fun createNumberVariantSign(number: Int, variant: String): SignEntry {
+        val id = "ISL-NUM-$number-$variant"
+        val lowercaseVariant = variant.lowercase()
+        return SignEntry(
+            signId = id,
+            name = "$number ($variant)",
+            category = SignCategory.NUMBERS,
+            description = "The Indian Sign Language number gesture for $number (Variant $variant).",
+            meaning = "Represents the number $number (Variant $variant).",
+            difficulty = DifficultyLevel.INTERMEDIATE,
+            imageUrl = "file:///android_asset/isl/numbers/$number$lowercaseVariant.jpg",
+            keywords = listOf(number.toString(), "number", "counting", "variant $lowercaseVariant"),
+            animationAsset = "isl/numbers/$number.glb",
+            videoAsset = "isl/numbers/$number.mp4",
+            imageAsset = "isl/numbers/$number$lowercaseVariant.webp",
+            exampleSentences = listOf("The number is $number."),
+            voicePronunciation = "$number $lowercaseVariant",
+            relatedSignIds = listOf("ISL-NUM-$number"),
+            offlineBundled = true
         )
     }
 

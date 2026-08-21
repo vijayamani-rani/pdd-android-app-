@@ -189,7 +189,7 @@ class LocalSignRepository(
     private fun Any?.asStringSet(): Set<String> = asStringList().toSet()
 
     private companion object {
-        const val PREFERENCES_NAME = "isl_sign_library"
+        const val PREFERENCES_NAME = "isl_sign_library_v3"
         const val KEY_FAVORITES = "favorite_ids"
         const val KEY_RECENTLY_SAVED = "recently_saved_ids"
         const val KEY_RECENT = "recent_ids"
